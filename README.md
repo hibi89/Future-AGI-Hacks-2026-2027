@@ -3,6 +3,8 @@ Future AGI Hacks 2026–27 · Real business problems · IL LABS
 
 A broken speaker costs $89. Before offering a refund, can we tell which one already has a replacement on the way?
 
+[Watch the narrated demo (2m 28s)](https://youtu.be/r8jmOqUeifs) · [Case trace](docs/trace.png) · [Policy comparison](docs/evaluation.png)
+
 ## Run locally
 Use Node 24.22 and npm. Run `npm ci --ignore-scripts`, `npm test`, then `npm start`. Open http://127.0.0.1:4172. No cloud credentials. Use `node evaluate.js > results.json` to save every case. No customer data or real transfers.
 
@@ -28,3 +30,13 @@ The Future AGI Agent Learning Kit LocalEvaluator scores exact disposition agains
 The grid crosses three states per unit, ledger availability, affected serial and initial disclosure. Script asks for channel and order, plus serial if missing. Tools abstains on ambiguity. Adaptive rechecks all three records after an answer. All answers are truthful. This exhausts a small synthetic space and measures neither human time nor population accuracy. A script that always asks only for missing serials would ask 36 questions. No policy made an incorrect review in this grid.
 
 [Design history](DESIGN.md) · [Event](https://spaces.geekroom.co.in/hackathons/future-agi-hacks)
+
+## Evidence from the local app
+
+Case 804 ends with one simulated refund for speaker 42. The trace shows the three record reads and the correction history.
+
+![TraceAI local spans and the decision history for case 804](docs/trace.png)
+
+Across 72 synthetic cases, the adaptive policy asks 166 fewer questions than the fixed script and makes 42 more reads. The app displays the local evaluation below.
+
+![LocalEvaluator results comparing question counts for all three policies](docs/evaluation.png)
