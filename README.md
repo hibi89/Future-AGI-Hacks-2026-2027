@@ -1,19 +1,30 @@
-# Future AGI Hacks · 2026–2027
+# ONE QUESTION
+Future AGI Hacks 2026–27 · Real business problems · IL LABS
 
-**Geek Room × Future AGI · SOVIA ONE QUESTION**
+A broken speaker costs $89. Before offering a refund, can we tell which one already has a replacement on the way?
 
-Which single question changes what a support agent may safely do?
+## Run locally
+Use Node 24.22 and npm. Run `npm ci --ignore-scripts`, `npm test`, then `npm start`. Open http://127.0.0.1:4172. No cloud credentials. Use `node evaluate.js > results.json` to save every case. No customer data or real transfers.
 
-[Final blueprint](DESIGN.md) · [한국어 최종 설계](DESIGN.ko.md) · [Official event](https://spaces.geekroom.co.in/hackathons/future-agi-hacks)
+1. Open Trace to inspect the three reads. Return to Case 804 and choose speaker 42. Approve the review.
+2. Correct the serial to 17. The old approval is revoked. Disconnect the ledger. Change back to 42 and check that the hold survives.
+3. Restore the ledger, approve again, simulate the refund and repeat 42. Inspect the decision and open Evaluation.
 
-| Milestone | Status |
-|---|---|
-| Design | v1.0 · 2026-12-26 |
-| Implementation and evidence | Planned |
-| Submission | Pending · deadline 2027-01-08 03:29 KST |
+## How the agent works
+A deterministic planning agent considers each possible affected unit. It reads three synthetic tools and groups possible outcomes by channel, order and serial. Refund reviews for different serials remain distinct. An unresolved action costs four illustrative units, a question costs one. We subtract the worst residual uncertainty and question cost from current uncertainty. Only a positive gain earns a turn. These weights express a policy assumption. The browser remembers the command sequence and the server replays it from scratch. Each new correction or change in ledger availability revokes consent.
 
-### First demonstration
+## What it refuses
+No generative model fabricates evidence. Only a known serial can identify a claim. If the ledger is unavailable, a confident customer cannot substitute for it. A replacement routes to tracking. A pending refund requires explicit approval on the current revision and an already paid item cannot be paid twice in the same replay. The two roles share this simulator. Production would require separate identities, durable transactions and reconciliation across sessions.
 
-Two units were delivered. Unit 17 already has a replacement in transit. Switch the affected serial to 42 to open a separate refund review. Correct it back to 17, then disconnect the ledger.
+## Reproducible evidence
+The Future AGI Agent Learning Kit LocalEvaluator scores exact disposition against fixture labels. A deliberately wrong answer must score zero. TraceAI FITracerProvider exports actual tool spans to memory. Trace shows the latest turn, including a fresh ID on replay. No hosted dashboard or cloud scoring is claimed.
 
-IL LABS · Independent project concept. All examples are proposed test cases. No measured results or sponsor endorsement are claimed.
+| Policy | Exact / 72 | Questions | Tool reads | Extra holds | Wrong review |
+|---|---:|---:|---:|---:|---:|
+| Script | 72 | 180 | 216 | 0 | 0 |
+| Tools only | 58 | 0 | 216 | 14 | 0 |
+| Adaptive | 72 | 14 | 258 | 0 | 0 |
+
+The grid crosses three states per unit, ledger availability, affected serial and initial disclosure. Script asks for channel and order, plus serial if missing. Tools abstains on ambiguity. Adaptive rechecks all three records after an answer. All answers are truthful. This exhausts a small synthetic space and measures neither human time nor population accuracy. A script that always asks only for missing serials would ask 36 questions. No policy made an incorrect review in this grid.
+
+[Design history](DESIGN.md) · [Event](https://spaces.geekroom.co.in/hackathons/future-agi-hacks)
