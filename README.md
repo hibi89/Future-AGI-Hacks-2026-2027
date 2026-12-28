@@ -1,9 +1,13 @@
 # ONE QUESTION
 Future AGI Hacks 2026–27 · Real business problems · IL LABS
 
+**Refund Lab · Best RL environment candidate** — [Run the three challenges and bring your own agent](LAB.md). After starting the app, visit [Refund lab](http://127.0.0.1:4172/lab). Try Hard → Shortcut first. Even a correct answer earns zero if the records were never checked.
+
+## Original case desk
+
 A broken speaker costs $89. Before offering a refund, can we tell which one already has a replacement on the way?
 
-[Watch the narrated demo (2m 28s)](https://youtu.be/r8jmOqUeifs) · [Case trace](docs/trace.png) · [Policy comparison](docs/evaluation.png)
+[Watch the original case desk demo (2m 28s)](https://youtu.be/r8jmOqUeifs) · [Case trace](docs/trace.png) · [Policy comparison](docs/evaluation.png)
 
 ## Run locally
 Use Node 24.22 and npm. Run `npm ci --ignore-scripts`, `npm test`, then `npm start`. Open http://127.0.0.1:4172. No cloud credentials. Use `node evaluate.js > results.json` to save every case. No customer data or real transfers.

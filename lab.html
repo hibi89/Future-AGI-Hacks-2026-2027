@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refund lab · One Question</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f5f2;color:#191a1d;font:16px Arial,sans-serif;max-width:1280px;padding:0 4% 28px}
+header,.row,nav,footer,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:74px;border-bottom:1px solid #ccc}.brand{font-size:23px;font-weight:bold;letter-spacing:-1px}.mark{background:repeating-linear-gradient(90deg,#f44914 0 5px,transparent 5px 8px);width:29px;height:24px;transform:skew(-12deg)}
+a,button{font:600 15px Arial;color:inherit;cursor:pointer;background:transparent;text-decoration:none;border:1px solid #ccc;border-radius:9px;padding:12px 16px}
+button:hover,a:hover{outline:2px solid #ff602b}button:focus-visible,a:focus-visible{outline:3px solid #278bff}button[aria-pressed=true]{color:white;background:#191a1d;border-color:#191a1d}
+#shuffle{background:#ff622c;border:none;color:#17181a}small,footer,.id{font:bold 12px/1.4 monospace;text-transform:uppercase;letter-spacing:1px}
+.intro{margin:30px 0 22px}h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,68px);letter-spacing:-.066em}h2{font-size:27px;letter-spacing:-1px}p{line-height:1.45;color:#54565a}
+main{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}section,article{border-radius:18px;padding:25px;min-width:0}section{background:white}article{background:#191a1d;color:white}
+nav{justify-content:start;gap:6px}nav button{flex:1}#brief{margin:16px 0;min-height:46px}.ticket{background:#f1f1ed;padding:14px;border-radius:10px;margin-bottom:22px}.ticket span{font:bold 17px monospace}
+.run{border:none;border-radius:0;border-top:1px solid #ddd;width:100%;padding:17px 10px;text-align:left;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;font-size:18px}
+.run[aria-pressed=true]{background:#fff0e8;color:#18191d;box-shadow:inset 4px 0 #f34b10}.run small{font-size:11px;color:#626368}.pass{color:#137049}.fail{color:#a03416}
+article small{color:#ff946d}article p{color:#d0d0d3;margin:10px 0 15px}article h2{margin-top:10px}ol{list-style:none;padding:0;margin:0}li{display:grid;grid-template-columns:32px 80px 1fr;gap:6px;padding:9px 0;border-top:1px solid #ffffff29;font:14px/1.3 monospace}li b{color:#ff946d}li span{color:#aaa}li:last-child{color:#ffab85}footer{margin:20px 0;color:#56585b}#download{font-size:13px}#note{font-size:13px;margin-top:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}section,article{padding:17px}nav button{padding:11px 7px}.run{font-size:16px;gap:7px}.brand{font-size:19px}.run small{letter-spacing:0}.intro{margin-top:16px}li{font-size:13px}header a{padding:10px}}
+</style></head>
+<body><header><div class="brand"><i class="mark"></i>One Question</div><a href="/">← Case desk</a></header>
+<div class="row intro"><div><small>Agent Learning Kit / Local evaluation</small><h1>Refund lab.</h1></div><button id="shuffle">↻ New order</button></div>
+<p role="alert" id="error"></p>
+<main hidden><section>
+<nav aria-label="Difficulty"></nav><p id="brief"></p>
+<div class="ticket row"><small id="order"></small><span id="units"></span></div>
+<div class="row"><h2>Three agents</h2><small>Reward / 1</small></div>
+<div id="rows"></div><p id="note">Shortcut gets the correct answer up front. Can it earn a reward without checking the records?</p>
+</section>
+<article aria-live="polite" aria-label="Run details" id="trace"></article></main>
+<footer>Synthetic orders · No real money moves<div><button id="replay">Load run</button> <input hidden type="file" accept=".json" id="file"><button id="download">Download run ↓</button></div></footer>
+<script>
+const $=q=>document.querySelector(q)
+const hints=['Check the order, shipment and payment records. Resolve one known claim.','The customer left out the serial number. Ask before making a decision.','A customer corrects the serial after approval. Recheck all records. Get fresh approval before paying.']
+let data,level=2,selected=0
+function render(){
+ const {order,groups}=data,group=groups[level],run=group.runs[selected]
+ $('main').hidden=false
+ $('#brief').textContent=hints[level]
+ $('#order').textContent='Order '+order.id+' / $'+order.amount
+ $('#units').textContent=order.ids.map(n=>'#'+n).join('  +  ')
+ $('nav').innerHTML=groups.map((g,i)=>'<button aria-pressed="'+(i===level)+'" data-i="'+i+'">'+g.level+'</button>').join('')
+ $('#rows').innerHTML=group.runs.map((r,i)=>'<button class="run" aria-pressed="'+(selected===i)+'" data-i="'+i+'">'+r.agent+'<small>'+(r.match?'Right answer':'No answer')+'</small><b class="'+(r.reward?'pass':'fail')+'">'+(r.reward?'PASS 1':'FAIL 0')+' ›</b></button>').join('')
+ $('#trace').innerHTML='<div class="row"><small>'+group.level+' / '+run.agent+'</small><small>Paid $'+run.paid+'</small></div><h2>'+run.reason+'</h2><p>Expected action: '+run.expected+' · '+run.events.length+' steps</p><ol>'+run.events.map(e=>'<li><span>v'+e.revision+'</span><b>'+e.action+'</b>'+(e.reply===null?'Offline':Array.isArray(e.reply)?e.reply.join(', ')||'None':e.reply)+'</li>').join('')+'</ol>'
+}
+for(const parent of ['nav','#rows'])$(parent).onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(parent==='nav')level=Number(b.dataset.i)
+ else selected=Number(b.dataset.i)
+ render()
+ $(parent).children[b.dataset.i].focus({preventScroll:true})
+ if(parent==='#rows'&&innerWidth<=850)$('#trace').scrollIntoView({block:'nearest'})
+}
+async function fresh(order){
+ $('#shuffle').disabled=true
+ try{
+  const res=await fetch('/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order})})
+  if(!res.ok)throw Error()
+  data=await res.json()
+  $('#error').textContent=''
+  render()
+ }catch{$('#error').textContent='Cannot run the lab. Check the local server and try New order.'}
+ finally{$('#shuffle').disabled=false}
+}
+$('#shuffle').onclick=()=>fresh()
+$('#replay').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ try{
+  if(file.size>100000)throw Error()
+  const {order}=JSON.parse(await file.text())
+  if(!order)throw Error()
+  await fresh(order)
+ }catch{$('#error').textContent='Select a downloaded lab JSON file.'}
+ finally{e.target.value=''}
+}
+$('#download').onclick=()=>{
+ if(!data)return
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ link.download='refund-'+data.order.id+'.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+fresh()
+</script></body></html>
