@@ -40,4 +40,4 @@ Keep the simulator on localhost. Run untrusted agents separately with access onl
 
 ## Provenance
 
-The first design commit in this repository is dated 26 December 2026. The case desk, local evaluator and original demo precede the refund lab. The app uses pre-existing open-source libraries listed in package-lock.json. The original demo shows the case desk only. Confirm any earlier work outside this repository with the entrant before declaring prior work.
+The first design commit in this repository is dated 26 December 2026. The case desk, local evaluator and original demo precede the refund lab. The app uses pre-existing open-source libraries listed in package-lock.json. The original demo shows the case desk only. The updated [demo](https://youtu.be/hD_a5FClDG8) includes the lab and uses AI-generated narration by IL LABS VOICE with Supertonic 3.

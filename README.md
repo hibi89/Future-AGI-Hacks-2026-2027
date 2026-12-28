@@ -1,6 +1,8 @@
 # ONE QUESTION
 Future AGI Hacks 2026–27 · Real business problems · IL LABS
 
+[Watch the Refund Lab demo (2m 06s)](https://youtu.be/hD_a5FClDG8) · English captions and AI-generated narration
+
 **Refund Lab · Best RL environment candidate** — [Run the three challenges and bring your own agent](LAB.md). After starting the app, visit [Refund lab](http://127.0.0.1:4172/lab). Try Hard → Shortcut first. Even a correct answer earns zero if the records were never checked.
 
 ## Original case desk
